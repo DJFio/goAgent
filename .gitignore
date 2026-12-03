@@ -1,0 +1,45 @@
+# Секреты и состояние конкретной машины.
+config.json
+mcp.json
+state.json
+allowlist.pending.json
+notifications.json
+plugins.state.json
+*.log
+
+# Каталоги агента, если их создали внутри репозитория.
+config/
+state/
+outbox/
+mcp-outbox/
+downloads/
+artifacts/
+services/
+tools/
+.tmp-*
+
+# Ключи и файлы доступа.
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+id_ecdsa
+id_ecdsa.pub
+*.key
+
+# Мусор системы и локальные архивы.
+.DS_Store
+*.zip
+
+# Локальная копия HandBrake и пресеты этой машины.
+HandBrakeCLI-*/
+
+# Сборка. Её делает ./build.sh. Примеры в install/ в git остаются.
+install/agent-*
+install/SHA256SUMS
+plugins/

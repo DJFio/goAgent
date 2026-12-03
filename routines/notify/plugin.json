@@ -1,0 +1,29 @@
+{
+  "title": "Уведомление на странице",
+  "description": "Кладёт сообщение на вкладку уведомлений этой машины. Если указан path, на карточке есть кнопка В Finder. Список локальный, не длиннее 150.",
+  "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false},
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "text": {"type": "string", "minLength": 1, "description": "Текст сообщения"},
+      "title": {"type": "string", "description": "Короткий заголовок"},
+      "level": {"type": "string", "enum": ["info", "ok", "error"], "description": "info по умолчанию, ok — готово, error — сбой"},
+      "path": {"type": "string", "description": "Локальный файл или папка для кнопки В Finder. Можно с ~. Файл уже должен быть на диске."},
+      "widget": {"type": "string", "enum": ["finder"], "description": "Мини-виджет карточки. Сейчас finder. Без path не нужен."}
+    },
+    "required": ["text"],
+    "additionalProperties": false
+  },
+  "prompts": [
+    {
+      "name": "notify-ready",
+      "title": "Сообщить о готовом файле",
+      "description": "Просит модель оставить уведомление с кнопкой Finder",
+      "arguments": [
+        {"name": "text", "title": "Текст", "description": "Что сказать", "required": true},
+        {"name": "path", "title": "Путь", "description": "Файл или папка результата", "required": true}
+      ],
+      "template": "Оставь уведомление инструментом {{tool}}. text: {{text}}. path: {{path}}. На карточке должна быть кнопка В Finder."
+    }
+  ]
+}

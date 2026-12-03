@@ -1,0 +1,43 @@
+{
+  "title": "Разбор кадра",
+  "description": "Смотрит локальный кадр на этом Mac и возвращает мету: сцена, текст, люди, цвет, качество. С reference считает PSNR, SSIM, VMAF и grade. Пиксели в ответ не кладёт и файл не сохраняет.",
+  "annotations": {"readOnlyHint": true, "openWorldHint": false},
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "path": {"type": "string", "minLength": 1, "description": "Картинка или ролик на машине. Можно с ~."},
+      "reference": {"type": "string", "description": "Второй файл для compare. Проверяется так же, как path."},
+      "parts": {
+        "type": "array",
+        "items": {"type": "string", "enum": ["scene", "text", "faces", "color", "quality", "compare"]},
+        "description": "Какие блоки считать. Пусто — scene, text, faces, color, quality. compare добавляется само, если reference задан и parts пустой."
+      },
+      "at": {"type": "number", "minimum": 0, "description": "Секунды кадра у ролика. У картинки не используется."},
+      "samples": {"type": "integer", "minimum": 2, "maximum": 8, "description": "Сколько кадров ролика сравнить по яркости, от 2 до 8. У картинки не считается."},
+      "span": {"type": "string", "enum": ["frame", "clip"], "description": "frame — VMAF одного кадра. clip — VMAF всего ролика. Поле опущено — frame."}
+    },
+    "required": ["path"],
+    "additionalProperties": false
+  },
+  "prompts": [
+    {
+      "name": "describe-frame",
+      "title": "Что на кадре",
+      "description": "Просит модель описать локальный кадр по мете",
+      "arguments": [
+        {"name": "path", "title": "Путь", "description": "Картинка или ролик", "required": true}
+      ],
+      "template": "Что на кадре {{path}}? Вызови {{tool}} и передай path. Пиксели не выгружай. Ответ — мета из вызова."
+    },
+    {
+      "name": "grade-frame",
+      "title": "Цвет кадра",
+      "description": "Просит модель оценить цвет кадра и сравнение с эталоном",
+      "arguments": [
+        {"name": "path", "title": "Кадр", "description": "Картинка или ролик", "required": true},
+        {"name": "reference", "title": "Эталон", "description": "Второй файл или пусто", "required": false}
+      ],
+      "template": "Оцени цвет кадра {{path}} инструментом {{tool}}. В arguments передай path. Если есть эталон, передай его в reference. Смотри color, quality и compare. Пиксели не выгружай."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "mcp": {
+    "davinci-resolve": {
+      "type": "local",
+      "enabled": true,
+      "command": ["/Applications/DaVinci Resolve/DaVinci Resolve.app/Contents/Applications/ResolveMCP"]
+    },
+    "any-http-mcp-server": {
+      "type": "http",
+      "enabled": false,
+      "url": "http://127.0.0.1:8761/mcp",
+      "token": "MCP_TOKEN"
+    }
+  }
+}

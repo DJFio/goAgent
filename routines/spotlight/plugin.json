@@ -1,0 +1,29 @@
+{
+  "title": "Поиск Spotlight",
+  "description": "Ищет файлы и метаданные через Spotlight на этом Mac. Ответ только в результате вызова, рутина его не сохраняет.",
+  "annotations": {"readOnlyHint": true, "openWorldHint": false},
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "query": {"type": "string", "description": "Запрос Spotlight, как у mdfind. Например kind:movie. Не вместе с name или path."},
+      "name": {"type": "string", "description": "Часть имени файла. Не вместе с query или path."},
+      "path": {"type": "string", "description": "Один файл или каталог: только его метаданные, без поиска. Можно с ~."},
+      "onlyin": {"type": "string", "description": "Каталог, внутри которого искать. Можно с ~. С path не используется."},
+      "interpret": {"type": "boolean", "description": "Понять query как обычную фразу: флаг mdfind -interpret."},
+      "limit": {"type": "integer", "minimum": 1, "description": "Сколько путей вернуть. По умолчанию 20, не больше 30."},
+      "fields": {"type": "array", "items": {"type": "string"}, "description": "Какие поля оставить у файла. Без поля — все."}
+    },
+    "additionalProperties": false
+  },
+  "prompts": [
+    {
+      "name": "find-files",
+      "title": "Найти файлы",
+      "description": "Просит модель найти файлы через Spotlight",
+      "arguments": [
+        {"name": "query", "title": "Запрос", "description": "Запрос Spotlight", "required": true}
+      ],
+      "template": "Найди на этом Mac через инструмент {{tool}}. В arguments передай query: {{query}}. Пути из items можно использовать дальше. Результат не сохранён."
+    }
+  ]
+}

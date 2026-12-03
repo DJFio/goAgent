@@ -1,0 +1,12 @@
+{
+  "title": "Проверка связи",
+  "description": "Печатает JSON с именем машины и текстом message",
+  "annotations": {"readOnlyHint": true, "openWorldHint": false},
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "message": {"type": "string", "description": "Текст, который рутина вернёт"}
+    },
+    "additionalProperties": false
+  }
+}
