@@ -1,0 +1,26 @@
+{
+  "token": "ВАШ_OAUTH_ТОКЕН",
+  "oauth_client_id": "",
+  "api_base": "https://cloud-api.yandex.net",
+  "base_folder": "disk:/agent",
+  "machine_id": "macbook-pro",
+  "poll_interval_sec": 30,
+  "work_dir": "~/goagent",
+  "web_addr": "127.0.0.1:8755",
+  "mcp_addr": "127.0.0.1:8756",
+  "mcp_log": false,
+  "mcp_log_skip_render": false,
+  "auto_backup_repos": ["~/Projects/MyApp"],
+  "auto_backup_hours": 6,
+  "upload_parallel": 2,
+  "download_parallel": 2,
+  "max_chain_steps": 128,
+  "restricted": ["~/Secrets"],
+  "folder_allow": false,
+  "allow_dirs": ["/Volumes/RENDER"],
+  "allowlist": [
+    "xcodebuild", "xcrun", "swiftlint", "swift", "git",
+    "plutil", "xattr", "ls", "sw_vers", "sysctl", "uname",
+    "file", "head", "tail", "wc", "grep", "find", "du", "df"
+  ]
+}

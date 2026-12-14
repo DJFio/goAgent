@@ -1,0 +1,24 @@
+{
+  "title": "Показать в Finder",
+  "description": "Открывает файл или папку на этом Mac в Finder. Файл выделяется, папка открывается.",
+  "annotations": {"readOnlyHint": true, "openWorldHint": false},
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "path": {"type": "string", "minLength": 1, "description": "Локальный файл или папка. Можно с ~."}
+    },
+    "required": ["path"],
+    "additionalProperties": false
+  },
+  "prompts": [
+    {
+      "name": "show-in-finder",
+      "title": "Показать в Finder",
+      "description": "Просит модель показать готовый файл или папку",
+      "arguments": [
+        {"name": "path", "title": "Путь", "description": "Файл или папка на Mac", "required": true}
+      ],
+      "template": "Покажи в Finder путь {{path}} инструментом {{tool}}. В arguments передай path с этим путём."
+    }
+  ]
+}

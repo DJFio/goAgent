@@ -1,0 +1,24 @@
+{
+  "title": "Снимок репозитория",
+  "description": "Снимок каталога в git bundle или tar.gz",
+  "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false},
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "repo_path": {"type": "string", "minLength": 1, "description": "Каталог репозитория"}
+    },
+    "required": ["repo_path"],
+    "additionalProperties": false
+  },
+  "prompts": [
+    {
+      "name": "backup-repo",
+      "title": "Снимок репозитория",
+      "description": "Просит модель снять каталог этой рутиной",
+      "arguments": [
+        {"name": "repo_path", "title": "Каталог", "description": "Путь к репозиторию", "required": true}
+      ],
+      "template": "Сними репозиторий {{repo_path}} инструментом {{tool}}. В arguments передай repo_path с этим путём."
+    }
+  ]
+}
